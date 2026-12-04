@@ -117,20 +117,20 @@
 
 
   .work .media { grid-column: 2 / -1; margin-top: 8px; }
-  .work .media img { display: block; width: 100%; max-width: 760px; height: auto; border: 1px solid var(--line); }
   #works-list .work > * { min-width: 0; }
-  .work .media.multi { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; max-width: 980px; }
-  .work .media.multi img { aspect-ratio: 4/5; object-fit: cover; }
-  .work .media img { cursor: zoom-in; }
+  /* 画像はすべて同じ高さにそろえる（横幅は元の比率のまま） */
+  .work .media { display: flex; flex-wrap: wrap; gap: 12px; }
+  .work .media img { display: block; height: 260px; width: auto; max-width: 100%; border: 1px solid var(--line); cursor: zoom-in; }
+  @media (max-width: 760px) { .work .media img { height: 180px; } }
   .lb { position: fixed; inset: 0; z-index: 100; background: rgba(2,4,12,.92); display: none; place-items: center; padding: 24px; cursor: zoom-out; }
   .lb.on { display: grid; }
   .lb img { max-width: 100%; max-height: 100%; object-fit: contain; }
-  .yt { position: relative; display: block; width: 100%; max-width: 760px; aspect-ratio: 16/9; border: 1px solid var(--line); background: #000 center/cover no-repeat; cursor: pointer; padding: 0; }
+  .yt { position: relative; display: block; width: 100%; max-width: 460px; aspect-ratio: 16/9; border: 1px solid var(--line); background: #000 center/cover no-repeat; cursor: pointer; padding: 0; }
   .yt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,4,12,.1), rgba(2,4,12,.45)); }
   .yt i { position: absolute; z-index: 1; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border: 1px solid #fff; border-radius: 50%; display: grid; place-items: center; backdrop-filter: blur(6px); }
   .yt i::before { content: ""; margin-left: 4px; border-left: 14px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
   .yt:hover i { background: rgba(255,255,255,.18); }
-  .media iframe { display: block; width: 100%; max-width: 760px; aspect-ratio: 16/9; border: 1px solid var(--line); }
+  .media iframe { display: block; width: 100%; max-width: 460px; aspect-ratio: 16/9; border: 1px solid var(--line); }
 
   /* 機材 */
   .gear { display: grid; grid-template-columns: repeat(12, 1fr); gap: 40px var(--pad); }
