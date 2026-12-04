@@ -7,7 +7,7 @@
 <meta name="description" content="Taiga.N / 西南学院大学。映像、空撮、3DCG、アプリ開発。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@200;300;400&family=Instrument+Serif:ital@0;1&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #02040c;
@@ -21,14 +21,14 @@
   body {
     background: var(--bg);
     color: var(--fg);
-    font-family: "Kumbh Sans", "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
-    font-weight: 300;
-    line-height: 1.9;
+    font-family: 'Unbounded', 'Zen Kaku Gothic New', sans-serif;
+    font-weight: 400;
+    line-height: 1.8;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
   a { color: inherit; text-decoration: none; }
-  em, .serif { font-family: "Instrument Serif", "Times New Roman", serif; font-style: italic; font-weight: 400; }
+  em { font-style: normal; font-weight: 700; }
 
   /* 画面の四隅の小さな文字 */
   .corner {
@@ -45,16 +45,16 @@
   .grid-lines i { width: 1px; background: var(--line); opacity: .45; }
 
   /* 光の球。画像は使わず、重ねたグラデーションで作る */
-  .orb-wrap { position: fixed; inset: 0; z-index: 0; display: grid; place-items: center; pointer-events: none; }
+  .orb-wrap { filter: drop-shadow(0 0 40px rgba(40,110,255,.55)); position: fixed; inset: 0; z-index: 0; display: grid; place-items: center; pointer-events: none; }
   .orb {
-    width: min(62vmin, 640px); aspect-ratio: 1; border-radius: 50%;
+    width: clamp(280px, 45vw, 680px); aspect-ratio: 1;
+    clip-path: url(#star);
     background:
       radial-gradient(ellipse 60% 38% at 70% 22%, rgba(120, 235, 255, .95), transparent 70%),
       radial-gradient(ellipse 55% 30% at 22% 48%, rgba(90, 200, 255, .8), transparent 70%),
       radial-gradient(ellipse 70% 34% at 62% 86%, rgba(170, 255, 235, .9), transparent 70%),
       radial-gradient(ellipse 50% 40% at 40% 20%, rgba(10, 30, 200, .95), transparent 70%),
       radial-gradient(circle at 50% 55%, #0a24c8 0%, #0b3fe0 50%, #0a1a8a 100%);
-    box-shadow: 0 0 120px 10px rgba(40, 110, 255, .35), inset 0 0 40px rgba(160, 230, 255, .35);
     filter: saturate(1.1);
     transition: transform .2s linear;
     position: relative; overflow: hidden;
@@ -73,36 +73,36 @@
   /* ヒーロー */
   .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--pad) calc(var(--pad) * 2.4); }
   .hero h1 {
-    font-weight: 200; line-height: 1.12; letter-spacing: -.01em;
-    font-size: clamp(2.4rem, 7.2vw, 6.4rem);
+    font-weight: 700; line-height: 1.12; letter-spacing: -.01em;
+    font-size: clamp(1.5rem, 5vw, 4.6rem);
   }
-  .hero h1 em { font-size: 1.04em; }
+  
   .hero .sub { margin-top: 28px; max-width: 30em; color: var(--dim); font-size: .85rem; letter-spacing: .04em; }
   .labels { position: absolute; top: 50%; left: var(--pad); right: var(--pad); display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
 
   /* 本文セクション */
   section { padding: clamp(96px, 16vh, 200px) var(--pad); position: relative; }
   .tag { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 32px; display: block; }
-  .big { font-weight: 200; font-size: clamp(2rem, 5.4vw, 4.8rem); line-height: 1.2; letter-spacing: -.01em; }
+  .big { font-weight: 700; font-size: clamp(1.5rem, 4.2vw, 3.8rem); line-height: 1.2; letter-spacing: -.01em; }
 
   .about { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 var(--pad); }
   .about .tag { grid-column: 1 / -1; }
-  .about .hello { grid-column: 1 / 8; font-weight: 200; font-size: clamp(4rem, 14vw, 13rem); line-height: 1; letter-spacing: -.03em; margin-bottom: 8vh; }
-  .about p.body { grid-column: 4 / 11; font-size: clamp(1.05rem, 2vw, 1.7rem); line-height: 1.75; }
+  .about .hello { grid-column: 1 / 8; font-weight: 700; font-size: clamp(3rem, 11vw, 10rem); line-height: 1; letter-spacing: -.03em; margin-bottom: 8vh; }
+  .about p.body { grid-column: 4 / 11; font-size: clamp(.95rem, 1.6vw, 1.35rem); line-height: 1.75; }
   .about p.body + p.body { margin-top: 1.2em; color: var(--dim); font-size: clamp(.9rem, 1.2vw, 1.05rem); }
 
   /* できること：番号つきの縦リスト */
   .list { border-top: 1px solid var(--line); }
   .row { display: grid; grid-template-columns: 4rem 1fr 1fr; gap: var(--pad); align-items: baseline; padding: clamp(28px, 5vh, 56px) 0; border-bottom: 1px solid var(--line); }
   .row .n { font-size: 11px; letter-spacing: .1em; color: var(--dim); }
-  .row h3 { font-weight: 200; font-size: clamp(1.8rem, 4.4vw, 4rem); line-height: 1.15; letter-spacing: -.01em; }
+  .row h3 { font-weight: 700; font-size: clamp(1.4rem, 3.4vw, 3rem); line-height: 1.15; letter-spacing: -.01em; }
   .row p { color: var(--dim); font-size: .88rem; max-width: 30em; }
 
   /* 実績 */
   #works-list .work { display: grid; grid-template-columns: 4rem 1fr 1fr auto; gap: var(--pad); align-items: baseline; padding: clamp(24px, 4vh, 44px) 0; border-bottom: 1px solid var(--line); }
   #works-list { border-top: 1px solid var(--line); }
   .work .kind { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
-  .work h3 { font-weight: 200; font-size: clamp(1.4rem, 3vw, 2.6rem); line-height: 1.2; }
+  .work h3 { font-weight: 700; font-size: clamp(1.1rem, 2.4vw, 2rem); line-height: 1.2; }
   .work p { color: var(--dim); font-size: .88rem; }
   .work a.go { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid var(--fg); }
   .work.empty h3, .work.empty p { color: var(--dim); }
@@ -110,12 +110,12 @@
   /* 機材 */
   .gear { display: grid; grid-template-columns: repeat(12, 1fr); gap: 40px var(--pad); }
   .gear .grp { grid-column: span 6; }
-  .gear h4 { font-weight: 300; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 14px; }
+  .gear h4 { font-weight: 400; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); margin-bottom: 14px; }
   .gear li { list-style: none; font-size: clamp(1rem, 1.6vw, 1.3rem); padding: 8px 0; border-bottom: 1px solid var(--line); }
 
   /* 連絡先 */
   .contact { min-height: 80svh; display: flex; flex-direction: column; justify-content: flex-end; }
-  .contact a.mail { display: inline-block; margin-top: 40px; font-weight: 200; font-size: clamp(1.4rem, 4vw, 3.4rem); border-bottom: 1px solid var(--fg); align-self: flex-start; }
+  .contact a.mail { display: inline-block; margin-top: 40px; font-weight: 700; font-size: clamp(1rem, 3vw, 2.4rem); border-bottom: 1px solid var(--fg); align-self: flex-start; }
   footer { position: relative; z-index: 5; padding: 24px var(--pad) 72px; font-size: 11px; letter-spacing: .1em; color: var(--dim); display: flex; justify-content: space-between; }
 
   /* 文字が下からふわっと出る（控えめに） */
@@ -123,6 +123,7 @@
   .rv.on { opacity: 1; transform: none; }
 
   @media (max-width: 760px) {
+    .orb { width: 70vw; }
     .about .hello { grid-column: 1 / -1; }
     .about p.body { grid-column: 1 / -1; }
     .row, #works-list .work { grid-template-columns: 2.4rem 1fr; }
@@ -139,12 +140,13 @@
 </head>
 <body>
 
-<a class="corner c-tl" href="#top">Taiga.N</a>
+<a class="corner c-tl" href="#top" style="font-weight:700">Taiga.N</a>
 <a class="corner c-tr" href="#contact">(Contact)</a>
 <span class="corner c-bl">Scroll <span id="pct">0</span>%</span>
 <a class="corner c-br" href="#top">Back to top</a>
 
 <div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="star" clipPathUnits="objectBoundingBox"><path transform="scale(0.01)" d="M50 0 C50 30 70 50 100 50 C70 50 50 70 50 100 C50 70 30 50 0 50 C30 50 50 30 50 0 Z"/></clipPath></defs></svg>
 <div class="orb-wrap" aria-hidden="true">
   <svg class="rings" viewBox="0 0 1000 1000">
     <circle cx="500" cy="500" r="490"/><circle cx="500" cy="500" r="330"/>
