@@ -67,6 +67,12 @@
   .rings { position: absolute; width: min(150vmin, 1400px); aspect-ratio: 1; opacity: .8; }
   .rings circle { fill: none; stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
 
+
+  /* ちりばめた小さな星 */
+  .sparks { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; filter: drop-shadow(0 0 8px rgba(120,200,255,.7)); }
+  .spark { position: absolute; background: linear-gradient(135deg, #fff, #8fd8ff 60%, #6a8cff); clip-path: url(#star); animation: tw 4s ease-in-out infinite; will-change: transform; }
+  @keyframes tw { 0%,100% { opacity: .15; scale: .7; } 50% { opacity: 1; scale: 1.1; } }
+  @media (prefers-reduced-motion: reduce) { .spark { animation: none; opacity: .6; } }
   main, header { position: relative; z-index: 5; }
   .wrap { padding: 0 var(--pad); }
 
@@ -106,8 +112,25 @@
   .work p { color: var(--dim); font-size: .88rem; }
   .work a.go { justify-self: start; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; border-bottom: 1px solid var(--fg); }
   .work .tools { font-size: .75rem; opacity: .7; }
-  #works-list .work { grid-template-columns: 7rem 1fr 1fr auto; }
+  #works-list .work { grid-template-columns: 7rem 1fr 1fr 6rem; }
   .lic li { list-style: none; font-size: clamp(.95rem, 1.5vw, 1.2rem); padding: 8px 0; border-bottom: 1px solid var(--line); }
+
+
+  .work .media { grid-column: 2 / -1; margin-top: 8px; }
+  .work .media img { display: block; width: 100%; max-width: 760px; height: auto; border: 1px solid var(--line); }
+  #works-list .work > * { min-width: 0; }
+  .work .media.multi { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; max-width: 980px; }
+  .work .media.multi img { aspect-ratio: 4/5; object-fit: cover; }
+  .work .media img { cursor: zoom-in; }
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(2,4,12,.92); display: none; place-items: center; padding: 24px; cursor: zoom-out; }
+  .lb.on { display: grid; }
+  .lb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .yt { position: relative; display: block; width: 100%; max-width: 760px; aspect-ratio: 16/9; border: 1px solid var(--line); background: #000 center/cover no-repeat; cursor: pointer; padding: 0; }
+  .yt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,4,12,.1), rgba(2,4,12,.45)); }
+  .yt i { position: absolute; z-index: 1; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border: 1px solid #fff; border-radius: 50%; display: grid; place-items: center; backdrop-filter: blur(6px); }
+  .yt i::before { content: ""; margin-left: 4px; border-left: 14px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+  .yt:hover i { background: rgba(255,255,255,.18); }
+  .media iframe { display: block; width: 100%; max-width: 760px; aspect-ratio: 16/9; border: 1px solid var(--line); }
 
   /* 機材 */
   .gear { display: grid; grid-template-columns: repeat(12, 1fr); gap: 40px var(--pad); }
@@ -130,7 +153,8 @@
     .about p.body { grid-column: 1 / -1; }
     .row { grid-template-columns: 2.4rem 1fr; }
     #works-list .work { grid-template-columns: 1fr; }
-    #works-list .work p, #works-list .work a.go { grid-column: 1; }
+    .work .media { grid-column: 1; }
+    #works-list .work p, #works-list .work a.go, .work .media { grid-column: 1; }
     .row p { grid-column: 2; }
     .gear .grp { grid-column: 1 / -1; }
     .labels { display: none; }
@@ -151,6 +175,7 @@
 
 <div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="star" clipPathUnits="objectBoundingBox"><path transform="scale(0.01)" d="M50 0 C50 30 70 50 100 50 C70 50 50 70 50 100 C50 70 30 50 0 50 C30 50 50 30 50 0 Z"/></clipPath></defs></svg>
+<div class="sparks" id="sparks" aria-hidden="true"></div>
 <div class="orb-wrap" aria-hidden="true">
   <svg class="rings" viewBox="0 0 1000 1000">
     <circle cx="500" cy="500" r="490"/><circle cx="500" cy="500" r="330"/>
@@ -232,16 +257,17 @@
   </section>
 </main>
 
+<div class="lb" id="lb"><img alt=""></div>
 <footer><span>&copy; 2026 Taiga.N</span><span>Fukuoka, Japan</span></footer>
 
 <script>
   /* 実績の一覧（あとでNotionから取得する形に差し替える場所）
      kind: 種類 / title: 名前 / desc: 説明 / url: リンク（なければ空） */
   var works = [
-    { date: "2026.07 -", kind: "Graphic", title: "イベント告知のクリエイティブ", desc: "インターンで、イベントの宣伝などに使うバナーや画像を制作しています。", tools: "Canva / Photoshop / Illustrator", url: "" },
-    { date: "2025.12", kind: "Graphic", title: "ポイント表", desc: "アルバイト先で掲示するポイント表を制作しました。", tools: "Photoshop", url: "" },
-    { date: "2025.11", kind: "Graphic", title: "大学祭の模擬店ポスター", desc: "大学祭の模擬店のポスターを、撮影から仕上げまで制作しました。", tools: "Photoshop / Lightroom Classic ・ Sony α7 IV", url: "" },
-    { date: "2025.08", kind: "Graphic", title: "店舗限定メニューのポスター", desc: "アルバイト先の店舗限定メニューのポスターを制作しました。", tools: "Photoshop / Lightroom Classic ・ Sony α7 IV", url: "" },
+    { date: "2026.07 -", kind: "Graphic", title: "イベント告知のクリエイティブ", desc: "インターンで、イベントの宣伝などに使うバナーや画像を制作しています。", tools: "Canva / Photoshop / Illustrator", imgs: ["images/toryumon.jpg","images/margin.jpg","images/meetup.jpg","images/cafe.jpg","images/recruit.jpg","images/vcweek-1.jpg","images/vcweek-2.jpg"], url: "" },
+    { date: "2025.12", kind: "Graphic", title: "ポイント表", desc: "アルバイト先で掲示するポイント表を制作しました。", tools: "Photoshop", img: "images/point.png", url: "" },
+    { date: "2025.11", kind: "Graphic", title: "大学祭の模擬店ポスター", desc: "大学祭の模擬店のポスターを、撮影から仕上げまで制作しました。", tools: "Photoshop / Lightroom Classic ・ Sony α7 IV", img: "images/festival-poster.jpg", url: "" },
+    { date: "2025.08", kind: "Graphic", title: "店舗限定メニューのポスター", desc: "アルバイト先の店舗限定メニューのポスターを制作しました。", tools: "Photoshop / Lightroom Classic ・ Sony α7 IV", img: "images/menu-poster.jpg", url: "" },
     { date: "2025.07", kind: "Video", title: "スターウォーズのパロディ", desc: "大学の課題で制作しました。", tools: "Premiere Pro / After Effects / DaVinci Resolve / Blender ・ α7 IV / RS 3 Mini", url: "https://youtu.be/N2MzeYCChck" },
     { date: "2024.06", kind: "Aerial", title: "学園祭 有志企画のオタ芸動画", desc: "ドローンで撮影し、編集まで行いました。", tools: "Premiere Pro / After Effects / DaVinci Resolve ・ α7 IV / Mini 2", url: "" },
     { date: "2024.01", kind: "Motion", title: "モーショングラフィックス", desc: "趣味で制作しました。", tools: "Illustrator / After Effects", url: "https://youtu.be/28XyOTr0qtY" },
@@ -254,14 +280,45 @@
     });
   }
 
+  var lb = document.getElementById("lb");
+  lb.addEventListener("click", function () { lb.classList.remove("on"); });
+  addEventListener("keydown", function (e) { if (e.key === "Escape") lb.classList.remove("on"); });
+
+  function ytId(u) {
+    var m = String(u).match(/(?:youtu\.be\/|v=)([\w-]{11})/);
+    return m ? m[1] : "";
+  }
+
   function renderWorks(list) {
     var box = document.getElementById("works-list");
-    var html = list.map(function (w) {
-      var link = w.url ? '<a class="go" href="' + esc(w.url) + '" target="_blank" rel="noopener">Watch</a>' : "<span></span>";
+    box.innerHTML = list.map(function (w) {
+      var id = ytId(w.url);
+      var link = w.url ? '<a class="go" href="' + esc(w.url) + '" target="_blank" rel="noopener">YouTube</a>' : "<span></span>";
+      var media = "";
+      if (id) {
+        media = '<div class="media"><button class="yt" type="button" data-id="' + id + '" aria-label="' + esc(w.title) + ' を再生" style="background-image:url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)"><i></i></button></div>';
+      } else if (w.imgs || w.img) {
+        var arr = w.imgs || [w.img];
+        media = '<div class="media' + (arr.length > 1 ? ' multi' : '') + '">' + arr.map(function (p) {
+          return '<img src="' + esc(p) + '" alt="' + esc(w.title) + '" loading="lazy" onerror="this.remove()">';
+        }).join("") + '</div>';
+      }
       return '<div class="work rv"><span class="kind">' + esc(w.date) + '<br>' + esc(w.kind) + '</span><h3>' + esc(w.title) +
-             '</h3><p>' + esc(w.desc) + '<br><span class="tools">' + esc(w.tools) + '</span></p>' + link + '</div>';
+             '</h3><p>' + esc(w.desc) + '<br><span class="tools">' + esc(w.tools) + '</span></p>' + link + media + '</div>';
     }).join("");
-    box.innerHTML = html;
+    box.querySelectorAll(".yt").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var f = document.createElement("iframe");
+        f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.id + "?autoplay=1&rel=0";
+        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+        f.allowFullscreen = true;
+        f.title = b.getAttribute("aria-label");
+        b.replaceWith(f);
+      });
+    });
+    box.querySelectorAll(".media img").forEach(function (im) {
+      im.addEventListener("click", function () { lb.firstElementChild.src = im.src; lb.classList.add("on"); });
+    });
     observe();
   }
 
@@ -273,6 +330,7 @@
     pct.textContent = Math.round(p * 100);
     var fade = Math.max(0.06, 1 - scrollY / (innerHeight * 0.9));
     orb.style.opacity = fade;
+    sparks.style.opacity = Math.max(0.1, 1 - scrollY / (innerHeight * 0.7));
     orb.style.transform = "translateY(" + (-p * 20) + "vh) scale(" + (1 + p * 0.3) + ") rotate(" + (p * 120) + "deg)";
   }
   addEventListener("scroll", onScroll, { passive: true });
@@ -284,6 +342,30 @@
   function observe() {
     document.querySelectorAll(".rv:not(.on)").forEach(function (el) { io ? io.observe(el) : el.classList.add("on"); });
   }
+
+
+  /* 小さな星を置く（x,y は画面の％、size は px） */
+  var sparkData = [
+    [8,14,22],[18,62,12],[27,30,34],[34,82,16],[3,64,22],[44,8,14],[52,92,20],[61,18,38],
+    [72,70,14],[80,12,24],[88,42,16],[93,78,30],[70,38,10],[5,40,12],[96,18,12],[40,48,8],
+    [58,60,10],[83,92,14],[22,8,10],[66,86,22]
+  ];
+  var sparks = document.getElementById("sparks");
+  var small = innerWidth < 760;
+  var sparkEls = sparkData.slice(0, small ? 11 : sparkData.length).map(function (d, i) {
+    var el = document.createElement("i");
+    el.className = "spark";
+    var sz = d[2] * (small ? 0.7 : 1);
+    el.style.cssText = "left:" + d[0] + "%;top:" + d[1] + "%;width:" + sz + "px;height:" + sz + "px;animation-delay:" + ((i * 0.37) % 4).toFixed(2) + "s;animation-duration:" + (3 + (i % 4)) + "s";
+    el._k = 0.04 + (i % 5) * 0.03;
+    sparks.appendChild(el);
+    return el;
+  });
+  function moveSparks() {
+    sparkEls.forEach(function (el) { el.style.transform = "translateY(" + (-scrollY * el._k) + "px)"; });
+  }
+  addEventListener("scroll", moveSparks, { passive: true });
+  moveSparks();
 
   renderWorks(works);
   onScroll();
