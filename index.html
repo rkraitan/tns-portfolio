@@ -1,11 +1,264 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>私のHP</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taiga.N | Portfolio</title>
+<meta name="description" content="Taiga.N のポートフォリオ。映像・空撮・3DCG・アプリ開発。">
+<style>
+  /* ===== 色や大きさの基本設定（ここを変えると全体の雰囲気が変わる） ===== */
+  :root {
+    --bg1: #050b1f;      /* 濃紺 */
+    --bg2: #1a0f3d;      /* 紫がかった濃紺 */
+    --text: #eaf0ff;
+    --sub: #a9b6d8;
+    --accent: #7cc4ff;   /* 光の青 */
+    --accent2: #b58cff;  /* 光の紫 */
+    --glass: rgba(255, 255, 255, 0.07);
+    --line: rgba(255, 255, 255, 0.16);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Helvetica Neue", Arial, "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+    color: var(--text);
+    line-height: 1.8;
+    background: linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== 背景の光（画像は使わず、ぼかした円で表現） ===== */
+  .glow { position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.55; z-index: 0; pointer-events: none; }
+  .glow.g1 { width: 420px; height: 420px; background: #3b6dff; top: -120px; left: -100px; }
+  .glow.g2 { width: 380px; height: 380px; background: #8a4dff; top: 35%; right: -140px; }
+  .glow.g3 { width: 340px; height: 340px; background: #2fb8ff; bottom: -120px; left: 20%; opacity: 0.35; }
+
+  main, header, footer { position: relative; z-index: 1; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+
+  /* ===== 一番上 ===== */
+  header.hero { padding: 96px 0 64px; text-align: center; }
+  .hero .univ { color: var(--sub); letter-spacing: 0.12em; font-size: 0.9rem; }
+  .hero h1 {
+    font-size: clamp(2.6rem, 9vw, 4.6rem);
+    letter-spacing: 0.04em;
+    margin: 8px 0 12px;
+    background: linear-gradient(90deg, #fff, var(--accent), var(--accent2));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .hero .role { color: var(--accent); font-size: 1.05rem; letter-spacing: 0.08em; }
+  .hero .tagline { margin-top: 22px; font-size: clamp(1.1rem, 3.6vw, 1.5rem); font-weight: 700; }
+  .hero .btn { margin-top: 32px; }
+
+  /* ===== ボタン ===== */
+  .btn {
+    display: inline-block; padding: 12px 28px; border-radius: 999px;
+    color: var(--text); text-decoration: none; font-weight: 700;
+    background: linear-gradient(90deg, rgba(124,196,255,0.25), rgba(181,140,255,0.25));
+    border: 1px solid var(--line);
+    box-shadow: 0 0 24px rgba(124,196,255,0.25);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(124,196,255,0.5); }
+
+  /* ===== セクション共通 ===== */
+  section { padding: 56px 0; }
+  h2 { font-size: 1.5rem; margin-bottom: 24px; letter-spacing: 0.06em; display: flex; align-items: center; gap: 12px; }
+  h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+
+  /* ===== すりガラス風のカード ===== */
+  .card {
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.18);
+  }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+  .card p { color: var(--sub); font-size: 0.93rem; }
+  .card .icon { font-size: 1.6rem; display: block; margin-bottom: 8px; }
+  .card .tag-line { color: var(--accent); font-size: 0.8rem; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .card.placeholder { border-style: dashed; }
+  .card a { color: var(--accent); }
+
+  /* ===== 機材のタグ ===== */
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag {
+    padding: 6px 14px; border-radius: 999px; font-size: 0.88rem;
+    background: var(--glass); border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .sub-title { color: var(--sub); font-size: 0.85rem; margin: 18px 0 10px; letter-spacing: 0.08em; }
+
+  /* ===== 連絡先・フッター ===== */
+  .contact { text-align: center; }
+  .contact p { color: var(--sub); margin-bottom: 20px; }
+  footer { text-align: center; color: var(--sub); font-size: 0.8rem; padding: 32px 0 48px; }
+
+  /* backdrop-filter が使えない古いブラウザ向けの保険 */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .card, .tag { background: rgba(30, 24, 70, 0.85); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+</style>
 </head>
 <body>
-  <h1>Hello! 私のHPです</h1>
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+<div class="glow g3"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="univ">西南学院大学</p>
+    <h1>Taiga.N</h1>
+    <p class="role">映像 / 空撮 / 3DCG / アプリ開発</p>
+    <p class="tagline">撮る。飛ばす。つくる。<br>企画から形まで、ひとりでやる大学生。</p>
+    <a class="btn" href="#contact">連絡する</a>
+  </div>
+</header>
+
+<main>
+  <!-- ===== 自己紹介 ===== -->
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <div class="card">
+        <p style="color: var(--text);">
+          西南学院大学で学びながら、映像の撮影・編集、ドローンでの空撮、3DCG、アプリ開発に取り組んでいます。
+          思いついたことを、企画から形にするところまで自分で進めるのが得意です。
+          AIも道具として使いながら、つくる幅を広げています。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== できること ===== -->
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="icon">🎬</span>
+          <h3>映像撮影・編集</h3>
+          <p>Sony α7 IVで撮影し、DaVinci Resolveで編集・整音まで行います。</p>
+        </div>
+        <div class="card">
+          <span class="icon">🚁</span>
+          <h3>空撮</h3>
+          <p>一等無人航空機操縦士。DJI FPVやMini 2で撮影します。</p>
+        </div>
+        <div class="card">
+          <span class="icon">🧊</span>
+          <h3>3DCG</h3>
+          <p>Blenderを使っています。Houdiniは勉強中です。</p>
+        </div>
+        <div class="card">
+          <span class="icon">💻</span>
+          <h3>アプリ開発・AI活用</h3>
+          <p>Flutter / Firebaseでの開発と、Claude Codeなどを使った制作。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 実績・取り組み（下のscript内の works から表示される） ===== -->
+  <section id="works">
+    <div class="wrap">
+      <h2>Works</h2>
+      <div class="grid" id="works-list"></div>
+    </div>
+  </section>
+
+  <!-- ===== 使っている機材 ===== -->
+  <section id="gear">
+    <div class="wrap">
+      <h2>Gear</h2>
+      <p class="sub-title">CAMERA</p>
+      <div class="tags">
+        <span class="tag">Sony α7 IV</span>
+        <span class="tag">FE 28-70mm F3.5-5.6 OSS</span>
+        <span class="tag">FE 70-200mm F4 Macro G OSS II</span>
+        <span class="tag">GoPro HERO11</span>
+      </div>
+      <p class="sub-title">DRONE &amp; GIMBAL</p>
+      <div class="tags">
+        <span class="tag">DJI FPV</span>
+        <span class="tag">DJI Mini 2</span>
+        <span class="tag">DJI RS 3 Mini</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 連絡先 ===== -->
+  <section id="contact">
+    <div class="wrap contact">
+      <h2>Contact</h2>
+      <div class="card">
+        <p>お仕事のご相談や、ものづくりの話など、お気軽にどうぞ。</p>
+        <a class="btn" href="mailto:sample@example.com">メールを送る</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; 2026 Taiga.N</p>
+</footer>
+
+<script>
+  /* ===== 実績の一覧（あとでNotionから取得する形に差し替える場所） =====
+     title: 実績の名前 / desc: 説明 / tag: 種類 / url: リンク（なければ空） */
+  var works = [
+    {
+      title: "48 Hour Film Project",
+      desc: "48時間で短編映画をつくる大会に参加し、音のポスプロ（仕上げ）を担当しました。",
+      tag: "映像",
+      url: ""
+    },
+    {
+      title: "【ここに実績を入れる】",
+      desc: "【ここに説明を入れる】",
+      tag: "",
+      url: "",
+      placeholder: true
+    },
+    {
+      title: "【ここに実績を入れる】",
+      desc: "【ここに説明を入れる】",
+      tag: "",
+      url: "",
+      placeholder: true
+    }
+  ];
+
+  // 文字をそのままHTMLに入れると危ないので、安全な形に変換する関数
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function renderWorks(list) {
+    var box = document.getElementById("works-list");
+    if (!list.length) { box.innerHTML = '<p style="color:var(--sub)">実績は準備中です。</p>'; return; }
+    box.innerHTML = list.map(function (w) {
+      var link = w.url ? '<p><a href="' + esc(w.url) + '" target="_blank" rel="noopener">見る →</a></p>' : "";
+      var tag = w.tag ? '<div class="tag-line">' + esc(w.tag) + '</div>' : "";
+      return '<div class="card' + (w.placeholder ? ' placeholder' : '') + '">' +
+             tag + '<h3>' + esc(w.title) + '</h3><p>' + esc(w.desc) + '</p>' + link + '</div>';
+    }).join("");
+  }
+
+  renderWorks(works);
+</script>
 </body>
 </html>
